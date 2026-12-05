@@ -1,16 +1,5 @@
 # Security and privacy review
 
-## Findings
+The complete privacy and ethical risk assessment is maintained in [docs/privacy-and-ethics.md](../privacy-and-ethics.md). This source-level review found no API keys, passwords, private email, telephone number, home address, grades, student ID, tracking, contact form, backend or external runtime asset dependency in the revised app. The only stored value is the non-sensitive language choice (`portfolio-language`), with guarded reads and writes.
 
-- No API keys, passwords, private email, phone number or home address were added.
-- The only persisted data is the chosen language (`portfolio-language`) in localStorage; it contains no personal messages or credentials.
-- No contact form or fake message submission is present. Contact goes to the public GitHub profile.
-- No analytics, tracking script, backend, database, or external content embed is present.
-- External project and profile links use `target="_blank"` with `rel="noreferrer"`.
-- No raw HTML injection or dynamic HTML rendering is used.
-- Google Fonts was deliberately not used; typography relies on local system fonts.
-- All site transport security after upload depends on the hosting provider and HTTPS configuration. HTTPS has not been verified because the site is not deployed.
-
-## Limitations
-
-Package versions are declared, but npm was unavailable so dependency installation, lockfile creation, vulnerability auditing and production build verification are pending. Public repository contents were not reliably discoverable during search; project cards therefore make no claims beyond repository names and direct URLs.
+External repository and profile links are deliberate user actions and use `rel="noreferrer"` when opened in a new tab. No raw HTML injection or dynamic HTML rendering is used. Host HTTPS and hosting-account controls remain outside source review. This is not a penetration test or package vulnerability audit; no `npm audit` was run.

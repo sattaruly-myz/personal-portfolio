@@ -1,14 +1,15 @@
-# Agentic code review
+# Source-level AI review findings
 
-Review scope: requirements, privacy/security, accessibility, maintainability and multilingual behavior in the implemented source. This is a source inspection; automated checks could not run because npm is unavailable. Suggestions below are real implementation findings, not an external model's claimed review.
+Review scope: requirements, truthfulness, privacy/security, accessibility, maintainability, localization and the deployment split. This review was performed in the current Codex implementation session; it is not an independent human review or a second model's opinion.
 
-| ID | Severity | File | Evidence / finding | Recommendation | Decision | Verification |
-|---|---|---|---|---|---|---|
-| R-01 | Medium | `src/styles.css` | A remote font import would make page rendering depend on a third party and disclose a request to that origin. | Use system font stacks. | Accepted and corrected | Import removed; review confirms no CSS `@import` remains. |
-| R-02 | Medium | `src/App.tsx` | An unguarded storage read/write can throw in privacy-restricted browser contexts. | Guard localStorage access and fall back to English. | Accepted and corrected | `try/catch` surrounds both read and write. |
-| R-03 | Medium | `src/i18n/index.ts` | Missing translation keys could leave mixed-language UI. | Keep complete typed dictionaries and a language control test for every language. | Accepted | Parallel translation object shape and tests for EN/RU/KK are present; execution pending. |
-| R-04 | Low | `src/App.tsx` | A mobile menu can remain open after a visitor selects a section. | Close menu on link activation. | Accepted and corrected | Shared navigation links set menu closed; test is present, execution pending. |
-| R-05 | Low | `src/styles.css` | A continuously rotating decorative ring may distract some users. | Keep motion subtle and respect reduced-motion preference. | Accepted and corrected | Slow 50s rotation plus `prefers-reduced-motion` rule. |
-| R-06 | Low | `src/App.tsx` | Adding four repository descriptions might make cards more informative, but no reliable repository details were verified. | Add detailed project claims only after source inspection. | Rejected for this version; neutral repository labels preserve truthfulness. | Cards show repository names and direct links only. |
+| ID | Severity | Area | Finding / recommendation | Decision | Evidence / verification |
+|---|---|---|---|---|---|
+| R-01 | Medium | Remote assets | A remote font import adds a third-party request and makes typography depend on that origin. Keep system font stacks and local SVG icons. | Accepted | No CSS `@import` or remote font URL remains; current page bundles its styles and icons. |
+| R-02 | Medium | Browser storage | localStorage access can throw in restricted/privacy contexts. Guard reads/writes and keep language state in memory if it fails. | Accepted | `try/catch` guards both access paths; T20 passes. |
+| R-03 | Medium | Translations | A missing key would cause mixed-language UI. Keep dictionaries typed to a shared shape and test key parity/non-empty strings. | Accepted | `satisfies Record<Language, Translation>`; translation completeness test T13 passes. |
+| R-04 | Low | Mobile menu accessibility | `aria-controls` pointed to a navigation element that was removed from the DOM while closed. Keep the controlled element mounted with `hidden`, explicitly hide it in CSS, and update `aria-expanded`. | Corrected | `nav#mobile-navigation` remains in the DOM; CSS `[hidden]` rule; T16 and local menu interaction pass. |
+| R-05 | Low | Motion preferences | Decorative motion must not override a visitor's reduced-motion preference. | Accepted | Current UI uses restrained transitions and includes `prefers-reduced-motion: reduce`; T18 passes. |
+| R-06 | Medium | Skills truthfulness | Numeric proficiency meters or labels such as “advanced” would make unsupported claims. | Rejected | The user explicitly prohibited fake stats and mastery claims; skill groups are described as study areas. T06 verifies no proficiency claim in rendered copy. |
+| R-07 | Medium | Project descriptions | Repository cards need meaningful descriptions, but only if they can be checked against source evidence. | Accepted after repository review | Four public repository readmes/file trees were checked; copy describes coursework or in-progress work and avoids claiming finished products. T04/T05 pass. |
 
-At least three accepted suggestions, one corrected suggestion, and one rejected suggestion with reason are recorded above. The code-review interaction is part of the current implementation session; no second reviewer or separate model review is claimed.
+The review yielded multiple accepted recommendations, one corrected accessibility implementation and one rejected idea with the reason and source evidence recorded. Automated test evidence is in [`../test-plan.md`](../test-plan.md); public repository source is linked from [`../content-inventory.md`](../content-inventory.md).

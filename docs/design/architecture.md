@@ -1,6 +1,8 @@
 # Architecture
 
-The browser loads `index.html`, which mounts `src/main.tsx`. `App.tsx` reads verified identity and repository data from `content.ts`, selects all interface copy from `i18n/index.ts`, and renders a static sequence of sections. Language state is stored as a non-sensitive preference in `localStorage`; page language and title are updated on selection. Vite bundles local application code into `dist/` with relative paths. There is no backend or remote data dependency.
+The browser loads `index.html`, which mounts `src/main.tsx`. `App.tsx` renders a semantic sequence of anchor-addressable sections, reads confirmed identity/education/repository data from `content.ts`, and selects all visible copy from the typed `i18n/index.ts` dictionaries. Language state is held in React; the visitor's selected language alone is persisted to localStorage. A guarded effect updates the root HTML `lang`, document title and description while preserving the current URL hash.
+
+Vite bundles React, CSS and Lucide SVG icons into a static `dist/` directory. The default production build uses `/personal-portfolio/` for the existing GitHub Pages project site. `build:infinityfree` overrides that with `/` for the root of a free subdomain. There is no backend, remote font, analytics or external runtime asset dependency. Only visitors' deliberate outbound repository/profile links leave the site.
 
 ```mermaid
 flowchart LR
@@ -11,5 +13,6 @@ flowchart LR
   App --> Styles[styles.css]
   App --> Storage[localStorage: language only]
   App --> GH[Public GitHub links]
-  App --> Build[Vite static output]
+  App --> BuildPages[Vite dist: base /personal-portfolio/]
+  App --> BuildRoot[Vite dist: base /]
 ```

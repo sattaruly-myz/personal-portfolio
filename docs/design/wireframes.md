@@ -3,21 +3,21 @@
 ## Desktop
 
 ```text
-┌──────────────────────────────────────────────────────────┐
-│ SU/                         About Learning Projects KZ RU EN │
+┌────────────────────────────────────────────────────────────────┐
+│ MS  Myrzabek Satybaldinov   About Education ...     KZ RU EN   │
 ├──────────────────────────────────────────────────────────┤
-│ INTRODUCTION + CTA                 ABSTRACT MONOGRAM ART  │
-│ location / scroll hint / learning status                 │
+│ IDENTITY + INTRODUCTION + TWO CTA      MONOGRAM / FOCUS   │
+│ KBTU · VT&PO · scroll hint                               │
 ├──────────────────────────────────────────────────────────┤
-│ ABOUT STATEMENT                    BIO + learning note    │
-│ EDUCATION / KBTU ROW                                      │
+│ ABOUT / ACADEMIC TRANSITION       BIO + LEARNING NOTE     │
+│ EDUCATION TIMELINE: GYMNASIUM → DOSTYQ → KBTU             │
 ├──────────────────────────────────────────────────────────┤
-│ LEARNING TOPICS                    EDITORIAL SIDE NOTE    │
+│ SKILLS GROUPS / ACTIVE LEARNING   CURRENT FOCUS NOTE      │
 ├──────────────────────────────────────────────────────────┤
-│ PROJECT CARD 1                     PROJECT CARD 2         │
-│ PROJECT CARD 3                     PROJECT CARD 4         │
+│ PROJECTS: COURSEWORK / IN-PROGRESS CARDS (2 × 2)          │
 ├──────────────────────────────────────────────────────────┤
-│ INTERESTS → GOALS → CONTACT                             │
+│ LEARNING PORTFOLIO → ACHIEVEMENTS → INTERESTS → GOALS     │
+│ CONTACT WITH PUBLIC GITHUB LINK                           │
 └──────────────────────────────────────────────────────────┘
 ```
 
@@ -25,15 +25,19 @@
 
 ```text
 ┌──────────────────────────────┐
-│ SU/                 KZ RU EN ☰│
-│ INTRODUCTION                 │
-│ CTA                          │
-│ MONOGRAM                     │
-│ ABOUT                         │
-│ BIO → EDUCATION               │
-│ LEARNING LIST                 │
+│ MS  Myrzabek      KZ RU EN ☰ │
+├──────────────────────────────┤
+│ INTRO / NAME / CTA           │
+│ ABOUT / TRANSITION           │
+│ EDUCATION TIMELINE           │
+│ SKILL GROUPS                 │
 │ PROJECT CARD                 │
 │ PROJECT CARD                 │
-│ INTERESTS → GOALS → CONTACT  │
+│ LEARNING / ACHIEVEMENTS      │
+│ INTERESTS / FUTURE GOALS     │
+│ CONTACT / GITHUB             │
+│ FOOTER                       │
 └──────────────────────────────┘
 ```
+
+The mobile navigation is a two-column popover below the sticky header; section contents flow as a single column under the 560px breakpoint.

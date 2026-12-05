@@ -1,17 +1,21 @@
 # AI workflow interaction log
 
-Record only actual interactions. Do not fill a row from memory unless it happened. This implementation was one user-requested interaction with work stages, not six separately observed conversations.
+This log distinguishes actual work stages from separate prompts. The submitted assignment asks for evidence of at least six meaningful AI interactions and exact prompts/responses. This file records observable exchanges and their artifacts; it does not invent sessions or claim that a stage list is six independent prompt-response transcripts.
 
-| Date | Tool | Model (if visible) | Prompt summary | Output used | Problems found | Changes made | Verification source |
-|---|---|---|---|---|---|---|---|
-| 2026-12-05 | Codex in workspace | Model name not exposed in tool UI | Implement the supplied KBTU TSIS #01 multilingual portfolio prompt | React/TypeScript single-page site, translations, docs and tests | npm command unavailable; public repository descriptions could not be reliably verified | Kept repository descriptions neutral; documented pending checks | Repository inspection, source review and command availability |
+| Date | Interaction / actual request | AI output used | Finding or correction | Evidence |
+|---|---|---|---|---|
+| 2026-12-05 | Earlier user request: inspect and organize the existing portfolio Git history into meaningful commits, preserving files and excluding generated/secrets. | Repository state/history review and prior commit organization are represented by existing history; no history rewrite is allowed. | Do not claim old work happened earlier than actual commit dates. | `git log`; current baseline `16d8c9f`; initial assignment prompt in this directory. |
+| 2026-12-05 | Earlier user request: configure the existing Vite site for GitHub Pages at `/personal-portfolio/` without pushing. | Existing Actions workflow uses `npm ci`, `npm run build`, upload-pages-artifact and deploy-pages; preserved in this redesign. | No push or deployment success claim. | `.github/workflows/deploy.yml`, `vite.config.ts`, commit `16d8c9f`. |
+| 2026-12-05 | User's redesign brief required inspecting the repository and assignment PDF before implementation. | Inspected architecture, docs, Git state, workflow, `.gitignore`, the supplied 55-page PDF, and public repository readmes; returned a gap analysis and implementation plan. | Old documentation described a previous identity/features and pending tests inaccurately. | Current user brief; `docs/requirements.md`; repository source. |
+| 2026-12-05 | User asked that attached assignment instructions be distinguished from the user's own request. | Used the uploaded TSIS PDF as requirements evidence, while treating facts in the user's messages as the profile source. | Assignment prompts do not authorize invented biography or launch evidence. | User-provided PDF, held outside the repository; current requirements file. |
+| 2026-12-05 | AI clarification asked what verified non-grade achievements, activities and completed subjects could be published; user replied “yes you can”. | Treated this as permission only, not as the missing facts; kept those claims out of the page and left editable TODOs. | No achievements/activity/subject names were supplied. | This chat turn; `src/content.ts`; `docs/content-inventory.md`. |
+| 2026-12-05 | User's brief required a requirements-driven, three-language and responsive redesign. | Reworked the page/content model, added typed dictionaries and responsive dark graphite/cyan CSS, and extended automated checks. | Initial test selectors made unsupported assumptions about line breaks and unique text; corrected assertions after observing Vitest output. | `src/App.tsx`, `src/content.ts`, `src/i18n/index.ts`, `src/styles.css`, `src/App.test.tsx`, `docs/test-plan.md`. |
+| 2026-12-05 | User's assignment requires InfinityFree static deployment and explicitly says not to claim it until a URL is tested. | Added a root-base build command and provider-specific upload/security instructions while retaining the Pages workflow/base. | Provider document root is commonly `htdocs`, not the generic `public_html`; this was checked against InfinityFree guidance. | `package.json`, `docs/deployment/infinityfree-guide.md`, official provider links in that guide. |
 
-## Additional required interactions
+## Six-interaction evidence requirement
 
-The assignment asks for six meaningful interactions covering planning, implementation, testing, debugging, refactoring and review. Only the interaction above is evidenced in this chat. Do not fabricate five more historical interactions. Use this log template to record later actual sessions. The six-interaction assignment criterion remains incomplete.
+The initial user prompt is preserved in [`initial-prompt.md`](initial-prompt.md), and the current conversation contains multiple real requests and implementation/debugging exchanges. However, a verbatim transcript package for six distinct meaningful prompt/response interactions has not been assembled, and the current work log must not be presented as that PDF evidence. Before submission, export actual prompt and response text from the chat history into `03_AI_Evidence.pdf`; do not add credentials, grades or private contact information. If fewer than six meaningful interactions are present in the actual conversation history, the owner must complete further real interactions before claiming that criterion is met.
 
-## Reusable log template
+## Actual review dispositions
 
-| Date | Tool | Model (if visible) | Prompt summary | Output used | Problems found | Changes made | Verification source |
-|---|---|---|---|---|---|---|---|
-| YYYY-MM-DD |  |  |  |  |  |  |  |
+The source-level decisions and verification are listed in [`code-review.md`](code-review.md). They are in-session findings, not a second reviewer or a separate AI model.

@@ -1,28 +1,21 @@
-# personal-portfolio
-Personal portfolio website - KBTU Software Engineering TSIS #01
+# Myrzabek Satybaldinov — Personal Portfolio
 
-## Overview
-
-A lightweight, responsive, multilingual personal portfolio for Sattar Uly. Personal details are kept in one content module, incomplete biographical details are omitted, and the public project cards link to known GitHub repository names without guessing at their contents.
+A React + TypeScript + Vite portfolio for the KBTU Software Engineering TSIS #01 assignment. It presents the owner's confirmed student background and public coursework in Kazakh, Russian and English.
 
 ## Features
 
-- Kazakh, Russian and English single-page experience with persistent language selection.
-- About, learning, projects, interests, goals and contact sections.
-- Responsive mobile navigation, keyboard skip link, visible focus and reduced-motion support.
-- Static production build with relative asset paths for shared hosting.
-- No contact form, tracking, API keys or server-side requirements.
+- Single-page portfolio with About, Education, Skills, Projects, Learning, Achievements, Interests, Goals and Contact sections.
+- Typed, centralized `kk` / `ru` / `en` dictionaries; language preference persists locally and updates document metadata.
+- Confirmed education timeline and repository-backed learning evidence, with coursework and in-progress labels.
+- Responsive section navigation, keyboard skip link, visible focus, reduced-motion handling and privacy-conscious GitHub-only contact.
+- Static builds for GitHub Pages and InfinityFree. There is no backend or contact form.
 
-## Stack
+## Stack and local development
 
-React 18, TypeScript, Vite, Lucide React, Vitest and Testing Library. Lucide provides small, accessible interface icons; the rest of the application uses browser-native APIs and CSS.
-
-## Setup and commands
-
-Install Node.js 20 or later and npm, then run from this repository root:
+React 18, TypeScript, Vite, Lucide React, Vitest, jsdom and Testing Library. Node.js 20+ and npm are needed for the normal project commands. From the repository root:
 
 ```sh
-npm install
+npm ci
 npm run dev
 npm run test
 npm run typecheck
@@ -31,26 +24,41 @@ npm run build
 npm run preview
 ```
 
-`npm run dev` starts the local development server. `npm run build` writes the static site to `dist/`. See [docs/deployment/infinityfree-guide.md](docs/deployment/infinityfree-guide.md) to upload the contents of `dist/` to InfinityFree `public_html`.
+The lockfile is the dependency source of truth. The project does not require Node.js on its static web host.
 
-## GitHub Pages deployment
+## Build for each host
 
-The `.github/workflows/deploy.yml` workflow builds the site with `npm ci` and `npm run build`, then deploys `dist/` to GitHub Pages when changes are pushed to `main`. In repository settings, select **Settings → Pages → Build and deployment → Source → GitHub Actions**. See [docs/deployment/github-pages-guide.md](docs/deployment/github-pages-guide.md) for the full steps. The expected project site URL is `https://sattaruly-myz.github.io/personal-portfolio/` after a successful Actions deployment.
+The default `npm run build` uses Vite base `/personal-portfolio/`, matching the existing GitHub Pages project URL and workflow. `npm run build:infinityfree` uses `/` for a site uploaded into the document root of its free subdomain. Both commands create `dist/`; upload the **contents** of the output folder, not the folder itself. See [the InfinityFree guide](docs/deployment/infinityfree-guide.md) and [the GitHub Pages guide](docs/deployment/github-pages-guide.md).
+
+GitHub Pages is configured to use **Settings → Pages → Build and deployment → Source → GitHub Actions**. `.github/workflows/deploy.yml` runs `npm ci`, `npm run build`, uploads `dist/` and deploys it with the official Pages Actions. A successful local build does not prove a hosted deployment; verify the latest workflow run before calling Pages current.
 
 ## Project structure
 
 ```text
-src/           React application, content, translations, styles and tests
-docs/          Requirements, design, quality, deployment and AI workflow
-public/        Static public assets (currently none required)
-index.html     Vite HTML entry point
-vite.config.ts Vite and Vitest configuration
+src/App.tsx                 Page sections, navigation and language state
+src/content.ts              Confirmed profile facts and repository data
+src/i18n/index.ts           Complete typed Kazakh/Russian/English copy
+src/styles.css              Graphite/cyan responsive styles and accessibility states
+src/App.test.tsx            Automated UI and content checks
+docs/                       Requirements, privacy, design, testing, AI and deployment evidence
+.github/workflows/          GitHub Pages build and deployment
 ```
 
-## Personalizing content
+## Content and privacy
 
-Edit `src/content.ts` to change the name, confirmed institution, GitHub handle and repository list. Edit `src/i18n/index.ts` to update all three language variants together. Only add personal facts after confirming them. Repository descriptions intentionally stay neutral until each repository is checked directly.
+`src/content.ts` contains factual identifiers; `src/i18n/index.ts` contains all visible translated copy. Add personal facts only after the owner confirms both the fact and permission to publish it. No GPA, dates, private contact data, employment, certificates or unverified achievements are shown. The user gave permission to publish non-grade achievements, activities and completed subjects but has not supplied their details; the portfolio lists no achievements for now. Repository descriptions are summarized from their public files and do not claim completed products.
 
 ## Verification status
 
-The implementation includes 16 automated test cases and scripts for testing, typechecking, linting and building. At the time this README was written, `node` was available but `npm` was absent in the coding environment, so those commands had not yet been executed. See [docs/quality/test-plan.md](docs/quality/test-plan.md) and [docs/quality/traceability-matrix.md](docs/quality/traceability-matrix.md) for actual status.
+On 2026-12-05, all 21 automated tests passed, TypeScript project check passed, ESLint passed, and both the GitHub Pages and InfinityFree root-base production builds passed. Desktop/tablet/phone layout checks passed in the local browser; cross-browser, human translation review and public-hosting checks remain pending. `npm` was not on this environment's PATH; installed project executables were invoked directly. See [the current test plan](docs/test-plan.md) for exact outcomes, gaps and release checks.
+
+## Assignment documentation
+
+- [Requirements, user stories and traceability](docs/requirements.md)
+- [Content inventory](docs/content-inventory.md)
+- [Privacy and ethics review](docs/privacy-and-ethics.md)
+- [Design decisions](docs/design-decisions.md)
+- [Test plan and results](docs/test-plan.md)
+- [AI workflow evidence and limits](docs/ai-workflow.md)
+- [Editable design diagrams](docs/design/)
+- [Owner-written reflection template](docs/reflection-template.md)

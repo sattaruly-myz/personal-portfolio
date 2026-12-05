@@ -1,7 +1,12 @@
 flowchart TB
-  Main[main.tsx] --> App[App.tsx]
-  App --> Language[i18n/index.ts]
-  App --> Personal[content.ts]
-  App --> CSS[styles.css]
-  App --> Tests[App.test.tsx]
-  Vite[vite.config.ts] --> Bundle[dist static bundle]
+  HTML[index.html: UTF-8 and initial metadata] --> Main[src/main.tsx]
+  Main --> App[src/App.tsx: page, nav and language state]
+  App --> Content[src/content.ts: profile, education and repositories]
+  App --> I18N[src/i18n/index.ts: en / ru / kk dictionaries]
+  App --> CSS[src/styles.css: responsive accessible presentation]
+  App --> Storage[(localStorage: language only)]
+  App --> GH[User-selected public GitHub links]
+  AppTest[src/App.test.tsx] -. verifies .-> App
+  AppTest -. verifies .-> I18N
+  PagesConfig[vite.config.ts base /personal-portfolio/] --> PagesBuild[GitHub Pages dist]
+  RootBuild[build:infinityfree base /] --> FreeBuild[InfinityFree dist]
