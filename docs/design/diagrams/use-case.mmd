@@ -1,0 +1,8 @@
+flowchart LR
+  Visitor((Visitor)) --> Browse[Browse portfolio]
+  Visitor --> Choose[Choose KZ / RU / EN]
+  Visitor --> OpenRepo[Open public repository]
+  Visitor --> Contact[Visit public GitHub profile]
+  Owner((Site owner)) --> Edit[Edit central content and translations]
+  Owner --> Build[Build static site]
+  Build --> Host[Upload dist contents to public_html]

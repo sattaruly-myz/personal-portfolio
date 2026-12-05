@@ -1,0 +1,7 @@
+flowchart TB
+  Main[main.tsx] --> App[App.tsx]
+  App --> Language[i18n/index.ts]
+  App --> Personal[content.ts]
+  App --> CSS[styles.css]
+  App --> Tests[App.test.tsx]
+  Vite[vite.config.ts] --> Bundle[dist static bundle]
