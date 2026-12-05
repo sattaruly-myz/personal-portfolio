@@ -33,6 +33,10 @@ npm run preview
 
 `npm run dev` starts the local development server. `npm run build` writes the static site to `dist/`. See [docs/deployment/infinityfree-guide.md](docs/deployment/infinityfree-guide.md) to upload the contents of `dist/` to InfinityFree `public_html`.
 
+## GitHub Pages deployment
+
+The `.github/workflows/deploy.yml` workflow builds the site with `npm ci` and `npm run build`, then deploys `dist/` to GitHub Pages when changes are pushed to `main`. In repository settings, select **Settings → Pages → Build and deployment → Source → GitHub Actions**. See [docs/deployment/github-pages-guide.md](docs/deployment/github-pages-guide.md) for the full steps. The expected project site URL is `https://sattaruly-myz.github.io/personal-portfolio/` after a successful Actions deployment.
+
 ## Project structure
 
 ```text
