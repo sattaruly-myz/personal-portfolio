@@ -1,4 +1,7 @@
-Public HTTPS URL:
-Final commit ID:
-Launch date:
-Known limitations:
+TSIS #01 — Demo and launch record
+
+Public HTTPS URL: PENDING — free InfinityFree subdomain not created or supplied
+Final commit ID: PENDING — select and record the release commit after final review
+Launch date: PENDING — no InfinityFree deployment has occurred
+Known limitations: Static site only; build locally because InfinityFree free hosting does not provide Node.js build tools; provider resource and usage limits apply; no form/backend.
+GitHub Pages preview: Existing URL is https://sattaruly-myz.github.io/personal-portfolio/; read-only check on 2026-12-05 returned HTTP 200 but showed the old “Sattar Uly — Portfolio” site. The redesign has not been pushed or deployed.
