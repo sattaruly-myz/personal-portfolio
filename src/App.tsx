@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Github, Menu, X } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Github, Mail, Menu, Send, X } from 'lucide-react'
 import { educationIds, learningEvidence, profile, projects } from './content'
 import { getCopy, isLanguage, languages, type Language } from './i18n'
 
@@ -24,12 +24,26 @@ export default function App() {
     document.title = copy.metadata.title
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
     if (description) description.content = copy.metadata.description
+    const socialTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]')
+    if (socialTitle) socialTitle.content = copy.metadata.title
+    const socialDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]')
+    if (socialDescription) socialDescription.content = copy.metadata.description
+    const socialLocale = document.querySelector<HTMLMetaElement>('meta[property="og:locale"]')
+    if (socialLocale) socialLocale.content = copy.metadata.locale
+    const socialImageAlt = document.querySelector<HTMLMetaElement>('meta[property="og:image:alt"]')
+    if (socialImageAlt) socialImageAlt.content = copy.images.heroAlt
+    const twitterTitle = document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]')
+    if (twitterTitle) twitterTitle.content = copy.metadata.title
+    const twitterDescription = document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]')
+    if (twitterDescription) twitterDescription.content = copy.metadata.description
+    const twitterImageAlt = document.querySelector<HTMLMetaElement>('meta[name="twitter:image:alt"]')
+    if (twitterImageAlt) twitterImageAlt.content = copy.images.heroAlt
     try {
       localStorage.setItem('portfolio-language', language)
     } catch {
       // Continue using in-memory language selection when storage is unavailable.
     }
-  }, [copy.metadata.description, copy.metadata.title, language])
+  }, [copy.images.heroAlt, copy.metadata.description, copy.metadata.locale, copy.metadata.title, language])
 
   const links = navKeys.map((key) => (
     <a key={key} href={`#${key}`} onClick={() => setMenuOpen(false)}>{copy.nav[key]}</a>
@@ -40,7 +54,7 @@ export default function App() {
     <header className="site-header">
       <a className="brand" href="#home" aria-label={copy.ui.home}>
         <span className="brand-mark" aria-hidden="true">MS</span>
-        <span className="brand-name">{profile.name}</span>
+        <span className="brand-name">{copy.identity.name}</span>
       </a>
       <nav className="desktop-nav" aria-label={copy.ui.navigation}>
         {links}
@@ -68,13 +82,12 @@ export default function App() {
               <a className="button button-outline" href="#about">{copy.hero.about}</a>
             </div>
           </div>
-          <aside className="hero-card" aria-label={copy.hero.focus}>
-            <div className="hero-card-top"><span>MS / 02</span><span className="status-dot" /></div>
-            <div className="hero-card-name" aria-hidden="true">M<span>.</span>S</div>
-            <div className="hero-card-bottom"><span>{copy.hero.focus}</span><span>{profile.universityShort} · {profile.direction}</span></div>
-          </aside>
+          <figure className="hero-photo">
+            <img src={import.meta.env.BASE_URL + profile.heroPhoto} alt={copy.images.heroAlt} width={2560} height={1920} />
+            <figcaption><span>{copy.hero.focus}</span><span>{profile.universityShort} · {profile.programAbbreviation}</span></figcaption>
+          </figure>
         </div>
-        <div className="hero-footnote"><span>{copy.education.items.kbtu.institution}</span><a href="#about"><ArrowDown size={14} aria-hidden="true" />{copy.hero.scroll}</a><span>{profile.yearOfStudy} / 04</span></div>
+        <div className="hero-footnote"><span>{copy.education.items.kbtuCss.institution}</span><a href="#about"><ArrowDown size={14} aria-hidden="true" />{copy.hero.scroll}</a><span>{profile.programAbbreviation}</span></div>
       </section>
 
       <section className="about section-shell section-space" id="about" aria-labelledby="about-title">
@@ -110,17 +123,23 @@ export default function App() {
           </article>)}
         </div>
         <p className="skill-note"><span className="status-dot" />{copy.skills.note}</p>
+        <div className="built-with"><strong>{copy.skills.builtWith}</strong><span>React · TypeScript · Vite</span><small>{copy.skills.builtWithNote}</small></div>
       </section>
 
       <section className="projects section-shell section-space" id="projects" aria-labelledby="projects-title">
         <SectionLabel>{copy.projects.label}</SectionLabel>
         <div className="section-heading"><h2 id="projects-title">{copy.projects.title}</h2><p>{copy.projects.intro}</p></div>
         <div className="project-grid">
-          {projects.map((project, index) => <article className="project-card" key={project.id}>
-            <div className="project-card-head"><span>{copy.projects[project.status]} · 0{index + 1}</span><a href={project.href} target="_blank" rel="noreferrer" aria-label={`${copy.projects.open}: ${project.repository}`}><ArrowUpRight size={17} aria-hidden="true" /></a></div>
-            <div className="project-card-main"><p className="repo-name">{project.repository}</p><h3>{copy.projects.items[project.id].title}</h3><p className="project-description">{copy.projects.items[project.id].description}</p></div>
+          {projects.map((project, index) => <article className={project.id === 'portfolio' ? 'project-card project-card-featured' : 'project-card'} key={project.id}>
+            <div className="project-card-head">
+              <span>{copy.projects[project.status]} · 0{index + 1}</span>
+              {project.href && project.repository && <a href={project.href} target="_blank" rel="noreferrer" aria-label={copy.projects.open + ': ' + project.repository}><ArrowUpRight size={17} aria-hidden="true" /></a>}
+            </div>
+            <div className="project-card-main">{project.repository && <p className="repo-name">{project.repository}</p>}<h3>{copy.projects.items[project.id].title}</h3><p className="project-description">{copy.projects.items[project.id].description}</p></div>
             <ul className="tag-list" aria-label={copy.ui.technologies}>{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
-            <a className="project-link" href={project.href} target="_blank" rel="noreferrer">{copy.projects.open}<ArrowRight size={15} aria-hidden="true" /></a>
+            {project.href
+              ? <a className="project-link" href={project.href} target="_blank" rel="noreferrer">{copy.projects.open}<ArrowRight size={15} aria-hidden="true" /></a>
+              : <span className="project-unavailable">{copy.projects.unavailable}</span>}
           </article>)}
         </div>
       </section>
@@ -128,6 +147,10 @@ export default function App() {
       <section className="learning section-shell section-space" id="learning" aria-labelledby="learning-title">
         <SectionLabel>{copy.learning.label}</SectionLabel>
         <div className="section-heading"><h2 id="learning-title">{copy.learning.title}</h2><p>{copy.learning.intro}</p></div>
+        <div className="learning-approach">
+          <h3>{copy.learning.approachTitle}</h3>
+          <ul>{copy.learning.approach.map((item) => <li key={item}>{item}</li>)}</ul>
+        </div>
         <div className="learning-list">
           {learningEvidence.map((item, index) => <a className="learning-row" href={item.href} target="_blank" rel="noreferrer" key={item.id}>
             <span className="timeline-index">0{index + 1}</span><span className="learning-copy"><strong>{copy.learning.items[item.id].title}</strong><small>{copy.learning.items[item.id].description}</small></span><span className="learning-link">{copy.learning.link}<ArrowUpRight size={16} aria-hidden="true" /></span>
@@ -137,13 +160,21 @@ export default function App() {
 
       <section className="achievements section-shell section-space" id="achievements" aria-labelledby="achievements-title">
         <SectionLabel>{copy.achievements.label}</SectionLabel>
-        <div className="achievement-panel"><h2 id="achievements-title">{copy.achievements.title}</h2><p>{copy.achievements.statement}</p><span className="achievement-mark" aria-hidden="true">✓</span></div>
+        <div className="achievement-panel">
+          <div className="section-heading"><h2 id="achievements-title">{copy.achievements.title}</h2><p>{copy.achievements.intro}</p></div>
+          <ul className="achievement-list">{copy.achievements.items.map((item) => <li key={item.title}><h3>{item.title}</h3><p>{item.description}</p></li>)}</ul>
+        </div>
       </section>
 
       <section className="interests section-shell section-space" id="interests" aria-labelledby="interests-title">
         <SectionLabel>{copy.interests.label}</SectionLabel>
         <div className="section-heading"><h2 id="interests-title">{copy.interests.title}</h2><p>{copy.interests.intro}</p></div>
-        <ul className="interest-list">{copy.interests.items.map((item, index) => <li key={item}><span>0{index + 1}</span>{item}<ArrowUpRight size={15} aria-hidden="true" /></li>)}</ul>
+        <div className="interests-layout">
+          <ul className="interest-list">{copy.interests.items.map((item, index) => <li key={item}><span>0{index + 1}</span>{item}<ArrowUpRight size={15} aria-hidden="true" /></li>)}</ul>
+          <figure className="interest-photo">
+            <img src={import.meta.env.BASE_URL + profile.secondaryPhoto} alt={copy.images.secondaryAlt} width={640} height={640} loading="lazy" />
+          </figure>
+        </div>
       </section>
 
       <section className="goals section-shell section-space" id="goals" aria-labelledby="goals-title">
@@ -153,11 +184,21 @@ export default function App() {
 
       <section className="contact section-shell section-space" id="contact" aria-labelledby="contact-title">
         <SectionLabel>{copy.contact.label}</SectionLabel>
-        <div className="contact-panel"><div><h2 id="contact-title">{copy.contact.title}</h2><p>{copy.contact.intro}</p></div><div className="contact-action"><a className="button button-primary" href={profile.github} target="_blank" rel="noreferrer"><Github size={17} aria-hidden="true" />{copy.contact.action}<ArrowUpRight size={16} aria-hidden="true" /></a><small>{copy.contact.privacy}</small></div></div>
+        <div className="contact-panel">
+          <div><h2 id="contact-title">{copy.contact.title}</h2><p>{copy.contact.intro}</p></div>
+          <div className="contact-action">
+            <div className="contact-actions">
+              <a className="contact-link" href={'mailto:' + profile.email}><Mail size={17} aria-hidden="true" /><span><strong>{copy.contact.email}</strong><small>{profile.email}</small></span></a>
+              <a className="contact-link" href={profile.telegramUrl} target="_blank" rel="noreferrer"><Send size={17} aria-hidden="true" /><span><strong>{copy.contact.telegram}</strong><small>{profile.telegram}</small></span><ArrowUpRight size={15} aria-hidden="true" /></a>
+              <a className="contact-link" href={profile.github} target="_blank" rel="noreferrer"><Github size={17} aria-hidden="true" /><span><strong>{copy.contact.github}</strong><small>@{profile.username}</small></span><ArrowUpRight size={15} aria-hidden="true" /></a>
+            </div>
+            <small className="contact-privacy">{copy.contact.privacy}</small>
+          </div>
+        </div>
       </section>
     </main>
 
-    <footer className="site-footer page-shell"><a className="brand footer-brand" href="#home" aria-label={copy.ui.home}><span className="brand-mark" aria-hidden="true">MS</span><span className="brand-name">{profile.name}</span></a><p>{copy.footer.line}<br />© {profile.year} {profile.name}. {copy.footer.rights}</p><a className="footer-top" href="#home">{copy.footer.top}<ArrowDown size={14} aria-hidden="true" /></a></footer>
+    <footer className="site-footer page-shell"><a className="brand footer-brand" href="#home" aria-label={copy.ui.home}><span className="brand-mark" aria-hidden="true">MS</span><span className="brand-name">{copy.identity.name}</span></a><p>{copy.footer.line}<br />© {profile.year} {copy.identity.name}. {copy.footer.rights}</p><a className="footer-top" href="#home">{copy.footer.top}<ArrowDown size={14} aria-hidden="true" /></a></footer>
   </>
 }
 
