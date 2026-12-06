@@ -2,17 +2,17 @@
 
 ## Public-content policy
 
-Only owner-confirmed biography and education facts and directly checked public repository information are shown. Contact is limited to the owner's public GitHub profile. There is no contact form, analytics, tracking pixel, account, backend, API or embedded third-party content. Local storage holds only the selected language (`portfolio-language`), not an identity, message or credential. If browser storage is blocked, the page keeps the selection in memory for the current visit.
+Only owner-supplied biography, education, project and achievement facts and public repository information are shown. The owner explicitly supplied an email address and Telegram handle for public professional contact; GitHub is also linked. There is no contact form, analytics, tracking pixel, account, backend, API or embedded third-party content. Local storage holds only the selected language (`portfolio-language`), not an identity, message or credential. If browser storage is blocked, the page keeps the selection in memory for the current visit.
 
-Private email, phone, address, student ID, grades/GPA, private academic documents, login details and access tokens are explicitly excluded. Education years and qualifications are omitted because they were not confirmed. The achievements panel states that no non-grade achievements are currently listed; it does not infer that the owner has none.
+Phone, home address, student ID, grades/GPA, private academic documents, login details and access tokens are excluded. The owner supplied the education years and the three non-grade milestones now shown; the milestone wording avoids claiming an Olympiad win or course completion. The linked public email and Telegram handle are the only direct personal contact details shown.
 
 ## Risk assessment
 
 | Risk | Likelihood | Impact | Mitigation in this project | Residual action |
 |---|---|---|---|---|
-| Oversharing personal details | Medium | High | Publish only the small set of facts the owner approved; use public GitHub as the sole contact route; omit sensitive categories above. | Owner reviews the live page before upload and before later edits. |
-| Copyright or permission issue | Low | Medium | No photos or copied portfolio assets; project notes are short paraphrases with direct source links; Lucide icons are from the ISC-licensed package. | Keep license attribution and re-check permissions if new media is added. |
-| False claims in bio or project cards | Medium | High | Student/developing-engineer framing; repository descriptions tied to README/file-tree evidence; statuses distinguish ongoing work and coursework; grades removed. | Owner verifies every new fact, status and translated wording. |
+| Oversharing personal details | Medium | High | Show only the email, Telegram handle and GitHub profile explicitly supplied for public contact; omit phone, address, ID and grades. | Owner reviews the public page and can remove a contact route later. |
+| Copyright or permission issue | Low | Medium | Use only the two owner-provided photographs; project notes are short paraphrases with direct source links; Lucide icons are from the ISC-licensed package. | Owner confirms final image crop and public presentation before upload. |
+| False claims in bio or project cards | Medium | High | Student/developing-engineer framing; user-provided achievements are cautiously phrased; statuses distinguish ongoing work and coursework; no unprovided graph link is invented. | Owner verifies factual wording and translations before public release. |
 | AI-generated text bias or mistranslation | Medium | Medium | User-supplied facts take precedence; centralized dictionaries make differences reviewable; no demographic inference or performance claims. | A fluent Kazakh and Russian reviewer should read every page before submission/public launch. |
 | Account or deployment credential exposure | Low | High | No secrets committed or required by this static app; Pages uses repository `GITHUB_TOKEN`; never place hosting credentials in files or public issue logs. | Owner follows provider account-security guidance and uploads only generated `dist/` content. |
 | Third-party request exposes visitor activity | Low | Low | No remote fonts, analytics or embeds; application assets are bundled locally. Outbound navigation occurs only after a visitor selects a public GitHub link. | Re-evaluate if remote assets or analytics are added. |
@@ -22,7 +22,7 @@ Private email, phone, address, student ID, grades/GPA, private academic document
 ## Ethical presentation rules
 
 - Identify the owner as a student developing skills, not a senior or experienced employee.
-- Never infer or publish grades, educational outcomes, employment, internships, awards or credentials.
+- Never infer grades, competition wins, employment, internships or credentials; publish only the three owner-supplied milestones with their stated limits.
 - Present learning repositories as coursework or ongoing preparation rather than finished commercial products.
 - Keep full names of institutions recognizable and avoid inventing dates or official translations.
 - Do not use fake statistics, progress bars, testimonials, client logos, employer claims or skill mastery labels.

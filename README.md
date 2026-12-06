@@ -7,7 +7,9 @@ A React + TypeScript + Vite portfolio for the KBTU Software Engineering TSIS #01
 - Single-page portfolio with About, Education, Skills, Projects, Learning, Achievements, Interests, Goals and Contact sections.
 - Typed, centralized `kk` / `ru` / `en` dictionaries; language preference persists locally and updates document metadata.
 - Confirmed education timeline and repository-backed learning evidence, with coursework and in-progress labels.
-- Responsive section navigation, keyboard skip link, visible focus, reduced-motion handling and privacy-conscious GitHub-only contact.
+- Responsive section navigation, keyboard skip link, visible focus, reduced-motion handling and owner-approved email, Telegram and GitHub contact routes.
+- Two owner-provided photographs with localized alt text, responsive sizing and no third-party image requests.
+- Chronological education across Gymnasium No. 36, Dostyq School, KBTU MCM and KBTU CSS / VT&PO.
 - Static builds for GitHub Pages and InfinityFree. There is no backend or contact form.
 
 ## Stack and local development
@@ -46,11 +48,11 @@ docs/                       Requirements, privacy, design, testing, AI and deplo
 
 ## Content and privacy
 
-`src/content.ts` contains factual identifiers; `src/i18n/index.ts` contains all visible translated copy. Add personal facts only after the owner confirms both the fact and permission to publish it. No GPA, dates, private contact data, employment, certificates or unverified achievements are shown. The user gave permission to publish non-grade achievements, activities and completed subjects but has not supplied their details; the portfolio lists no achievements for now. Repository descriptions are summarized from their public files and do not claim completed products.
+`src/content.ts` contains factual identifiers, owner-provided public contact routes and repository metadata; `src/i18n/index.ts` contains all visible translated copy. The public page includes only facts and contact details supplied for this portfolio. It does not show GPA, grades, student ID, phone, home address, certificates, employment or completion claims for coursework. Three non-grade milestones are worded conservatively from the final owner-provided brief. Repository work is labeled as coursework or in progress; the Desmos portrait has no invented link or preview.
 
 ## Verification status
 
-On 2026-12-05, all 21 automated tests passed, TypeScript project check passed, ESLint passed, and both the GitHub Pages and InfinityFree root-base production builds passed. Desktop/tablet/phone layout checks passed in the local browser; cross-browser, human translation review and public-hosting checks remain pending. `npm` was not on this environment's PATH; installed project executables were invoked directly. See [the current test plan](docs/test-plan.md) for exact outcomes, gaps and release checks.
+On 2026-12-06, all 23 automated tests passed; the TypeScript check, ESLint, GitHub Pages build and InfinityFree root-base build also passed. Desktop and tablet layouts were reviewed locally; a narrow phone viewport was also inspected after correcting its heading wrap. Cross-browser checks, human translation review and public-hosting checks remain pending. The builds use installed dependencies; `npm ci` was not rerun for this revision. See [the current test plan](docs/test-plan.md) for exact outcomes, gaps and release checks.
 
 ## Assignment documentation
 

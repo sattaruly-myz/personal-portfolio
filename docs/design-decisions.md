@@ -18,19 +18,19 @@
 
 ## 3. Show real learning repositories and their status
 
-**Decision:** Use the public `ads-prep`, `PP2-PYTHON`, `AI-Safety-Course` and `labs-pp1` repositories as project/learning evidence, with repository names, brief source-based summaries, technology labels and a status such as “in progress” or “coursework”.
+**Decision:** Feature the personal portfolio alongside `ads-prep`, `PP2-PYTHON`, `AI-Safety-Course`, `labs-pp1` and the owner-described Desmos portrait. Repository cards have direct links, concise summaries, technologies and honest coursework/in-progress labels. The Desmos item has no fabricated public link or preview.
 
-**Reason:** These are the only confirmed project artifacts available for this portfolio. Explicit status avoids implying that course tasks are polished or completed products.
+**Reason:** These are the real work examples supplied for this portfolio. Explicit status avoids implying that course tasks are polished or completed products.
 
-**Trade-off:** Coursework is less visually impressive than invented product case studies, and README summaries may change. The owner should re-check links and summaries as repositories evolve.
+**Trade-off:** Coursework is less visually impressive than invented product case studies, and README summaries may change. The owner should re-check links and summaries as repositories evolve; a Desmos graph link can be added if one is supplied.
 
 ## 4. Use restrained cyan on graphite and system fonts
 
-**Decision:** Use a graphite palette, cyan highlights, editorial spacing, system font stacks, CSS breakpoints and reduced-motion overrides. Use Lucide icons already present in the dependency tree. Do not add portrait imagery or remote fonts.
+**Decision:** Use a graphite palette, cyan highlights, editorial spacing, system font stacks, CSS breakpoints and reduced-motion overrides. Use Lucide icons already present in the dependency tree and the two photographs supplied by the owner. Keep images local, with translated alt text, intrinsic dimensions and responsive crops. Do not add remote fonts.
 
 **Reason:** A quiet palette keeps attention on the owner's work. System fonts and local SVG icons avoid external fetches and keep the deployment self-contained.
 
-**Trade-off:** The interface has no custom portrait or bespoke illustration, and system fonts differ slightly between operating systems. No external asset licensing or visitor request to a font provider is introduced.
+**Trade-off:** Personal photography makes the page more recognizable but adds image bytes and exposes the owner's face publicly. The photos are locally served and provided for this purpose; the owner should review their final crops before publishing. System fonts differ slightly between operating systems.
 
 ## 5. Build separately for GitHub Pages and InfinityFree
 
