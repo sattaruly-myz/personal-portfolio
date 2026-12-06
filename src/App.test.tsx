@@ -3,13 +3,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
+import { educationIds, profile, projects } from './content'
 import { getCopy, languages } from './i18n'
 
 beforeEach(() => {
   cleanup()
   localStorage.clear()
   document.documentElement.lang = 'en'
-  document.head.innerHTML = '<meta name="description" content="" />'
+  document.head.innerHTML = '<meta name="description" content="" /><meta property="og:title" content="" /><meta property="og:description" content="" /><meta property="og:locale" content="" /><meta property="og:image:alt" content="" /><meta name="twitter:title" content="" /><meta name="twitter:description" content="" /><meta name="twitter:image:alt" content="" />'
   document.title = ''
   window.history.replaceState({}, '', '/')
 })
@@ -35,35 +36,60 @@ describe('portfolio content and navigation', () => {
   it('shows the confirmed education history chronologically', () => {
     render(<App />)
     const education = within(document.querySelector('.education-timeline') as HTMLElement)
-    expect(education.getAllByRole('listitem')).toHaveLength(3)
+    expect(education.getAllByRole('listitem')).toHaveLength(educationIds.length)
     expect(education.getByText('Gymnasium No. 36')).toBeInTheDocument()
     expect(education.getByText('Dostyq School')).toBeInTheDocument()
-    expect(education.getByText(/Kazakh-British Technical University/)).toBeInTheDocument()
+    expect(education.getAllByText(/Kazakh-British Technical University/)).toHaveLength(2)
     expect(education.getByText('Grades 1–10')).toBeInTheDocument()
     expect(education.getByText('Grade 11')).toBeInTheDocument()
+    expect(education.getByText(/2025–2026 · First year/)).toBeInTheDocument()
+    expect(education.getByText(/2026–present · Second year/)).toBeInTheDocument()
   })
 
   it('renders repository-backed work with status labels and real GitHub links', () => {
     render(<App />)
-    expect(document.querySelectorAll('.project-card')).toHaveLength(4)
+    expect(document.querySelectorAll('.project-card')).toHaveLength(projects.length)
     expect(screen.getByRole('link', { name: /open repository: ads-prep/i })).toHaveAttribute('href', 'https://github.com/sattaruly-myz/ads-prep')
-    expect(screen.getAllByText(/coursework repository/i).length).toBeGreaterThan(0)
-    expect(document.querySelector('.project-card-head')).toHaveTextContent('In progress')
+    expect(screen.getByText('Mathematical Portrait in Desmos')).toBeInTheDocument()
+    expect(screen.getByText('No public project link')).toBeInTheDocument()
+    expect(document.querySelectorAll('.project-card')[1]).toHaveTextContent(/IN PROGRESS/)
   })
 
   it('identifies the KBTU learning repositories as evidence', () => {
     render(<App />)
     const learning = document.getElementById('learning')
-    expect(learning).toHaveTextContent('Principles of Programming I')
-    expect(learning).toHaveTextContent('Principles of Programming II')
+    expect(learning).toHaveTextContent('Programming Principles I')
+    expect(learning).toHaveTextContent('Programming Principles II')
     expect(within(learning as HTMLElement).getAllByRole('link')).toHaveLength(2)
   })
 
-  it('does not claim awards, employment, private contact data or proficiency levels', () => {
+  it('shows only supplied public contact routes and excludes sensitive or inflated claims', () => {
     render(<App />)
-    expect(screen.getByText(/none are listed in this portfolio at present/i)).toBeInTheDocument()
-    expect(document.body).not.toHaveTextContent(/GPA|student ID|\+\d{8,}|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|expert developer|senior developer/i)
+    expect(screen.getByRole('link', { name: /Email Me/ })).toHaveAttribute('href', 'mailto:' + profile.email)
+    expect(screen.getByRole('link', { name: /Message on Telegram/ })).toHaveAttribute('href', profile.telegramUrl)
+    expect(screen.getByRole('link', { name: /View GitHub/ })).toHaveAttribute('href', profile.github)
+    expect(screen.getByText(/KBTU state educational grant/i)).toBeInTheDocument()
+    expect(document.body).not.toHaveTextContent(/GPA:|student ID:\s*\w+|\+\d{8,}|expert developer|senior developer/i)
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+  })
+
+  it('loads both owner-provided portraits with descriptive alt text and dimensions', () => {
+    render(<App />)
+    const heroImage = screen.getByRole('img', { name: /Myrzabek outdoors/i })
+    const secondaryImage = screen.getByRole('img', { name: /mirror selfie/i })
+    expect(heroImage).toHaveAttribute('src', expect.stringContaining(profile.heroPhoto))
+    expect(heroImage).toHaveAttribute('width', '2560')
+    expect(heroImage).toHaveAttribute('height', '1920')
+    expect(secondaryImage).toHaveAttribute('src', expect.stringContaining(profile.secondaryPhoto))
+    expect(secondaryImage).toHaveAttribute('loading', 'lazy')
+  })
+
+  it('keeps portfolio implementation tools separate from demonstrated skills', () => {
+    render(<App />)
+    const practised = screen.getByRole('heading', { name: 'Practised / used' }).parentElement
+    expect(practised).not.toHaveTextContent(/React|TypeScript|JavaScript/)
+    expect(screen.getByText('React · TypeScript · Vite')).toBeInTheDocument()
+    expect(screen.getByText(/not a claim of expert-level proficiency/i)).toBeInTheDocument()
   })
 
   it('provides an accessible skip link to the main landmark', () => {
@@ -97,7 +123,7 @@ describe('language support', () => {
     expect(document.documentElement).toHaveAttribute('lang', 'kk')
     expect(screen.getByRole('heading', { level: 1, name: /Мырзабек/ })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: 'Негізгі навигация' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: /БІЛІМ/i })).toBeInTheDocument()
+    expect(document.getElementById('education')).toHaveTextContent('Математикадан')
   })
 
   it('switches the complete interface to Russian and sets lang', () => {
@@ -106,7 +132,7 @@ describe('language support', () => {
     expect(document.documentElement).toHaveAttribute('lang', 'ru')
     expect(screen.getByRole('heading', { level: 1, name: /Мырзабек/ })).toBeInTheDocument()
     expect(screen.getAllByText(/ОБРАЗОВАНИЕ/i).length).toBeGreaterThan(0)
-    expect(screen.getByRole('link', { name: /Открыть профиль GitHub/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Открыть GitHub/i })).toBeInTheDocument()
   })
 
   it('persists the selected language and restores it on the next render', () => {
@@ -157,6 +183,8 @@ describe('language support', () => {
     fireEvent.click(screen.getByRole('button', { name: 'RU' }))
     expect(document.title).toMatch(/студент/i)
     expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', expect.stringMatching(/KBTU/i))
+    expect(document.querySelector('meta[property="og:title"]')).toHaveAttribute('content', document.title)
+    expect(document.querySelector('meta[property="og:locale"]')).toHaveAttribute('content', 'ru_RU')
   })
 })
 
